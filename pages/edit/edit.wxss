@@ -1,0 +1,44 @@
+.page {
+  padding-bottom: 60rpx;
+}
+
+.field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.label {
+  color: #666;
+  font-size: 28rpx;
+}
+
+.input {
+  text-align: right;
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.picker-value {
+  text-align: right;
+  color: #333;
+}
+
+.save-btn {
+  margin: 32rpx 24rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+}
+
+.delete-btn {
+  margin: 16rpx 24rpx;
+  color: #FF4C4C;
+  background: #fff;
+  border: 1rpx solid #FFD6D6;
+}

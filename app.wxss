@@ -1,0 +1,26 @@
+page {
+  background-color: #F5F6FA;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin: 16rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3D7BFF, #234EC4);
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+}
+
+.section-title {
+  font-size: 26rpx;
+  color: #888;
+  margin: 24rpx 24rpx 8rpx;
+}

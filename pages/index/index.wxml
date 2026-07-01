@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="card summary" wx:if="{{!loading}}">
+    <view class="summary-item">
+      <text class="summary-num">{{list.length}}</text>
+      <text class="summary-label">订阅中</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-num">¥{{monthlyTotal}}</text>
+      <text class="summary-label">预计月支出</text>
+    </view>
+  </view>
+
+  <view class="section-title" wx:if="{{list.length > 0}}">按到期时间排序</view>
+
+  <view class="empty" wx:if="{{!loading && list.length === 0}}">
+    <text>还没有添加任何订阅，点右下角 + 添加一个吧</text>
+  </view>
+
+  <view
+    class="card sub-item"
+    wx:for="{{list}}"
+    wx:key="_id"
+    bindtap="onTapItem"
+    data-id="{{item._id}}"
+  >
+    <view class="sub-left">
+      <text class="sub-name">{{item.name}}</text>
+      <text class="sub-meta">{{item.cycleLabel}} · 下次扣费 {{item.nextBillingDate}}</text>
+    </view>
+    <view class="sub-right">
+      <text class="sub-amount">¥{{item.amount}}</text>
+      <text class="sub-days {{item.urgent ? 'urgent' : ''}}">{{item.daysLeftLabel}}</text>
+    </view>
+  </view>
+
+  <button class="fab" bindtap="onAdd">+</button>
+</view>

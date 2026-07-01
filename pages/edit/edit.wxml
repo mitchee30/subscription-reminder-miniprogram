@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="card">
+    <view class="field">
+      <text class="label">名称</text>
+      <input class="input" placeholder="例如 Netflix" value="{{form.name}}" bindinput="onInput" data-key="name" />
+    </view>
+
+    <view class="field">
+      <text class="label">金额</text>
+      <input class="input" type="digit" placeholder="0.00" value="{{form.amount}}" bindinput="onInput" data-key="amount" />
+    </view>
+
+    <view class="field">
+      <text class="label">周期</text>
+      <picker mode="selector" range="{{cycleOptions}}" range-key="label" bindchange="onCycleChange">
+        <view class="picker-value">{{cycleOptions[cycleIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field" wx:if="{{form.cycleType === 'custom'}}">
+      <text class="label">自定义天数</text>
+      <input class="input" type="number" placeholder="例如 90" value="{{form.cycleDays}}" bindinput="onInput" data-key="cycleDays" />
+    </view>
+
+    <view class="field">
+      <text class="label">下次扣费日期</text>
+      <picker mode="date" value="{{form.nextBillingDate}}" bindchange="onDateChange">
+        <view class="picker-value">{{form.nextBillingDate || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="label">提前几天提醒</text>
+      <input class="input" type="number" placeholder="3" value="{{form.remindDaysBefore}}" bindinput="onInput" data-key="remindDaysBefore" />
+    </view>
+  </view>
+
+  <button class="btn-primary save-btn" bindtap="onSave">保存并开启到期提醒</button>
+
+  <button class="delete-btn" wx:if="{{isEdit}}" bindtap="onDelete">删除这条订阅</button>
+</view>

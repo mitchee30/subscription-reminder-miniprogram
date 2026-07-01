@@ -1,0 +1,91 @@
+.page {
+  padding-bottom: 160rpx;
+}
+
+.summary {
+  display: flex;
+  justify-content: space-around;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summary-num {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #234EC4;
+}
+
+.summary-label {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.empty {
+  text-align: center;
+  color: #999;
+  padding: 80rpx 60rpx;
+  font-size: 26rpx;
+}
+
+.sub-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sub-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.sub-name {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.sub-meta {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.sub-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.sub-amount {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.sub-days {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.sub-days.urgent {
+  color: #FF4C4C;
+}
+
+.fab {
+  position: fixed;
+  right: 48rpx;
+  bottom: 64rpx;
+  width: 96rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3D7BFF, #234EC4);
+  color: #fff;
+  font-size: 48rpx;
+  padding: 0;
+  box-shadow: 0 8rpx 20rpx rgba(35, 78, 196, 0.4);
+}

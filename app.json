@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/edit/edit"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#3D7BFF",
+    "navigationBarTitleText": "订阅到期提醒",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F6FA"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}
