@@ -1,6 +1,6 @@
 // TODO: 去 mp.weixin.qq.com -> 基础功能 -> 订阅消息 -> 公共模板库
 // 搜一个"续费提醒/到期提醒"相关的模板，选用后把模板ID填在这里
-const TEMPLATE_ID = '你申请到的订阅消息模板ID';
+const TEMPLATE_ID = '6ThIKB7not-beMLKxZtTt6apvecFsNQ0Ydg35mGaDn4';
 
 const CYCLE_OPTIONS = [
   { label: '按月', value: 'monthly' },

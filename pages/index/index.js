@@ -4,15 +4,47 @@ const CYCLE_LABEL = {
   custom: '自定义周期',
 };
 
+// 给同一个名字每次都生成一致的头像底色（简单字符串哈希 -> 固定色相）
+function nameToColor(str) {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  const hue = Math.abs(hash) % 360;
+  return `hsl(${hue}, 65%, 55%)`;
+}
+
+function urgencyClass(diffDays) {
+  if (diffDays < 3) return 'edge-red';
+  if (diffDays <= 7) return 'edge-orange';
+  return 'edge-green';
+}
+
 Page({
   data: {
     loading: true,
     list: [],
-    monthlyTotal: '0.00',
+    displayCount: 0,
+    displayAmount: '0.00',
   },
 
   onShow() {
     this.fetchList();
+  },
+
+  // 数字从 0 滚动到目标值的小动画，decimals=0 时按整数展示（订阅数），否则保留小数（金额）
+  animateValue(key, to, duration, decimals) {
+    const startTime = Date.now();
+    const step = () => {
+      const progress = Math.min((Date.now() - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = to * eased;
+      this.setData({ [key]: decimals ? value.toFixed(decimals) : Math.round(value) });
+      if (progress < 1) {
+        setTimeout(step, 16);
+      }
+    };
+    step();
   },
 
   async fetchList() {
@@ -26,11 +58,15 @@ Page({
       const list = raw.map((item) => {
         const nextDate = new Date(item.nextBillingDate);
         const diffDays = Math.ceil((nextDate - today) / (1000 * 60 * 60 * 24));
+        const nameFirstChar = item.name ? item.name.trim().charAt(0).toUpperCase() : '?';
         return {
           ...item,
           cycleLabel: CYCLE_LABEL[item.cycleType] || '自定义',
           daysLeftLabel: diffDays >= 0 ? `${diffDays}天后到期` : '已过期',
           urgent: diffDays <= (item.remindDaysBefore || 3),
+          edgeClass: urgencyClass(diffDays),
+          avatarLetter: nameFirstChar,
+          avatarColor: nameToColor(item.name || ''),
         };
       });
 
@@ -46,9 +82,12 @@ Page({
 
       this.setData({
         list,
-        monthlyTotal: monthlyTotal.toFixed(2),
         loading: false,
+        displayCount: 0,
+        displayAmount: '0.00',
       });
+      this.animateValue('displayCount', list.length, 600, 0);
+      this.animateValue('displayAmount', monthlyTotal, 600, 2);
     } catch (err) {
       console.error('获取订阅列表失败', err);
       wx.showToast({ title: '加载失败，下拉重试', icon: 'none' });

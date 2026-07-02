@@ -4,11 +4,17 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 
 const db = cloud.database();
 
-// TODO: 和 pages/edit/edit.js 里的 TEMPLATE_ID 保持一致
-const TEMPLATE_ID = '你申请到的订阅消息模板ID';
+// 和 pages/edit/edit.js 里的 TEMPLATE_ID 保持一致
+const TEMPLATE_ID = '6ThIKB7not-beMLKxZtTt6apvecFsNQ0Ydg35mGaDn4';
 
 function formatDate(d) {
   return d.toISOString().slice(0, 10);
+}
+
+// 把 'YYYY-MM-DD' 转成订阅消息模板要求的 'YYYY年MM月DD日'
+function formatDateForTemplate(dateStr) {
+  const [year, month, day] = dateStr.split('-');
+  return `${year}年${month}月${day}日`;
 }
 
 // 这个函数由「云开发 -> 云函数 -> scanExpiring -> 云函数配置 -> 触发器」里的
@@ -43,8 +49,8 @@ exports.main = async (event, context) => {
         page: 'pages/index/index',
         data: {
           thing1: { value: sub.name.slice(0, 20) },
-          amount2: { value: `¥${sub.amount}` },
-          date3: { value: sub.nextBillingDate },
+          time2: { value: formatDateForTemplate(sub.nextBillingDate) },
+          thing3: { value: `请及时续费¥${sub.amount}，避免扣费`.slice(0, 20) },
         },
       });
       results.push({ id: sub._id, status: 'sent' });

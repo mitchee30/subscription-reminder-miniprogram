@@ -26,19 +26,68 @@
 }
 
 .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   color: #999;
-  padding: 80rpx 60rpx;
+  padding: 100rpx 60rpx;
+}
+
+.empty-icon {
+  font-size: 88rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
   font-size: 26rpx;
 }
 
 .sub-item {
+  position: relative;
+  overflow: hidden;
   display: flex;
-  justify-content: space-between;
   align-items: center;
 }
 
+.sub-edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8rpx;
+}
+
+.sub-item.edge-green .sub-edge {
+  background: #4CAF50;
+}
+
+.sub-item.edge-orange .sub-edge {
+  background: #FF9800;
+}
+
+.sub-item.edge-red .sub-edge {
+  background: #FF4C4C;
+}
+
+.sub-avatar {
+  flex-shrink: 0;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  margin-left: 16rpx;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
 .sub-left {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -55,6 +104,8 @@
 }
 
 .sub-right {
+  flex-shrink: 0;
+  margin-left: 16rpx;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -73,6 +124,64 @@
 
 .sub-days.urgent {
   color: #FF4C4C;
+}
+
+.skeleton-block {
+  background: linear-gradient(90deg, #ececec 25%, #f6f6f6 37%, #ececec 63%);
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+  border-radius: 8rpx;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+.card.summary.skeleton .summary-item {
+  align-items: center;
+}
+
+.skeleton-num {
+  width: 60rpx;
+  height: 44rpx;
+  margin-bottom: 8rpx;
+}
+
+.skeleton-label {
+  width: 100rpx;
+  height: 22rpx;
+}
+
+.skeleton-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  margin-left: 16rpx;
+  margin-right: 20rpx;
+}
+
+.skeleton-line-title {
+  width: 160rpx;
+  height: 28rpx;
+  margin-bottom: 10rpx;
+}
+
+.skeleton-line-meta {
+  width: 120rpx;
+  height: 20rpx;
+}
+
+.sub-item.skeleton .sub-right .skeleton-line-title {
+  width: 90rpx;
+}
+
+.sub-item.skeleton .sub-right .skeleton-line-meta {
+  width: 110rpx;
 }
 
 .fab {
