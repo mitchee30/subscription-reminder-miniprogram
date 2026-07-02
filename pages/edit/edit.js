@@ -14,6 +14,8 @@ Page({
     subId: '',
     cycleOptions: CYCLE_OPTIONS,
     cycleIndex: 0,
+    groupOptions: [{ label: '不共享（仅自己可见）', value: null }],
+    groupIndex: 0,
     form: {
       name: '',
       amount: '',
@@ -21,14 +23,31 @@ Page({
       cycleDays: '',
       nextBillingDate: '',
       remindDaysBefore: '3',
+      groupId: null,
     },
   },
 
-  onLoad(query) {
+  async onLoad(query) {
+    // 先加载共享组列表，编辑已有订阅时才能正确回显它当前属于哪个组
+    await this.loadGroups();
     if (query.id) {
       this.setData({ isEdit: true, subId: query.id });
       wx.setNavigationBarTitle({ title: '编辑订阅' });
       this.loadExisting(query.id);
+    }
+  },
+
+  async loadGroups() {
+    try {
+      const res = await wx.cloud.callFunction({ name: 'getHouseholds' });
+      const groups = (res.result && res.result.data) || [];
+      const groupOptions = [
+        { label: '不共享（仅自己可见）', value: null },
+        ...groups.map((g) => ({ label: `${g.name}（${g.memberCount}人）`, value: g._id })),
+      ];
+      this.setData({ groupOptions });
+    } catch (err) {
+      console.error('获取共享组失败', err);
     }
   },
 
@@ -41,6 +60,10 @@ Page({
     if (!cached) return;
 
     const cycleIndex = CYCLE_OPTIONS.findIndex((c) => c.value === cached.cycleType);
+    const groupId = cached.groupId || null;
+    const groupIndex = groupId
+      ? Math.max(this.data.groupOptions.findIndex((o) => o.value === groupId), 0)
+      : 0;
     this.setData({
       form: {
         name: cached.name,
@@ -49,8 +72,10 @@ Page({
         cycleDays: cached.cycleDays ? String(cached.cycleDays) : '',
         nextBillingDate: cached.nextBillingDate,
         remindDaysBefore: String(cached.remindDaysBefore || 3),
+        groupId,
       },
       cycleIndex: cycleIndex >= 0 ? cycleIndex : 0,
+      groupIndex,
     });
   },
 
@@ -69,6 +94,14 @@ Page({
 
   onDateChange(e) {
     this.setData({ 'form.nextBillingDate': e.detail.value });
+  },
+
+  onGroupChange(e) {
+    const index = Number(e.detail.value);
+    this.setData({
+      groupIndex: index,
+      'form.groupId': this.data.groupOptions[index].value,
+    });
   },
 
   validate() {
@@ -106,6 +139,7 @@ Page({
       cycleDays: this.data.form.cycleDays ? Number(this.data.form.cycleDays) : null,
       nextBillingDate: this.data.form.nextBillingDate,
       remindDaysBefore: Number(this.data.form.remindDaysBefore) || 3,
+      groupId: this.data.form.groupId || null,
     };
 
     wx.showLoading({ title: '保存中...' });

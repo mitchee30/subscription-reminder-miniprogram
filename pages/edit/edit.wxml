@@ -33,7 +33,16 @@
       <text class="label">提前几天提醒</text>
       <input class="input" type="number" placeholder="3" value="{{form.remindDaysBefore}}" bindinput="onInput" data-key="remindDaysBefore" />
     </view>
+
+    <view class="field">
+      <text class="label">共享给</text>
+      <picker mode="selector" range="{{groupOptions}}" range-key="label" value="{{groupIndex}}" bindchange="onGroupChange">
+        <view class="picker-value">{{groupOptions[groupIndex].label}}</view>
+      </picker>
+    </view>
   </view>
+
+  <navigator class="group-link" url="/pages/household/household">管理我的共享组 &gt;</navigator>
 
   <button class="btn-primary save-btn" bindtap="onSave">保存并开启到期提醒</button>
 

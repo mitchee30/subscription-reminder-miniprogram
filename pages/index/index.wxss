@@ -2,6 +2,17 @@
   padding-bottom: 160rpx;
 }
 
+.header-links {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16rpx 24rpx 0;
+}
+
+.header-link {
+  font-size: 24rpx;
+  color: #3D7BFF;
+}
+
 .summary {
   display: flex;
   justify-content: space-around;
@@ -92,15 +103,33 @@
   flex-direction: column;
 }
 
+.sub-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
 .sub-name {
   font-size: 30rpx;
   font-weight: 500;
+}
+
+.shared-badge {
+  font-size: 20rpx;
+  color: #234EC4;
+  background: #EAF0FF;
+  border-radius: 6rpx;
+  padding: 2rpx 10rpx;
 }
 
 .sub-meta {
   font-size: 22rpx;
   color: #999;
   margin-top: 8rpx;
+}
+
+.share-meta {
+  color: #234EC4;
 }
 
 .sub-right {

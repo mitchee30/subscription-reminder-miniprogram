@@ -1,16 +1,28 @@
 <view class="page">
+  <view class="header-links" wx:if="{{!loading}}">
+    <navigator class="header-link" url="/pages/household/household">👥 管理共享组</navigator>
+  </view>
+
   <view class="card summary" wx:if="{{!loading}}">
     <view class="summary-item">
       <text class="summary-num">{{displayCount}}</text>
       <text class="summary-label">订阅中</text>
     </view>
     <view class="summary-item">
-      <text class="summary-num">¥{{displayAmount}}</text>
-      <text class="summary-label">预计月支出</text>
+      <text class="summary-num">¥{{displayOwnAmount}}</text>
+      <text class="summary-label">我自己的订阅</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-num">¥{{displaySharedAmount}}</text>
+      <text class="summary-label">共享分摊</text>
     </view>
   </view>
 
   <view class="card summary skeleton" wx:if="{{loading}}">
+    <view class="summary-item">
+      <view class="skeleton-block skeleton-num"></view>
+      <view class="skeleton-block skeleton-label"></view>
+    </view>
     <view class="summary-item">
       <view class="skeleton-block skeleton-num"></view>
       <view class="skeleton-block skeleton-label"></view>
@@ -56,8 +68,12 @@
         <text>{{item.avatarLetter}}</text>
       </view>
       <view class="sub-left">
-        <text class="sub-name">{{item.name}}</text>
+        <view class="sub-name-row">
+          <text class="sub-name">{{item.name}}</text>
+          <text class="shared-badge" wx:if="{{item.isShared}}">共享</text>
+        </view>
         <text class="sub-meta">{{item.cycleLabel}} · 下次扣费 {{item.nextBillingDate}}</text>
+        <text class="sub-meta share-meta" wx:if="{{item.isShared}}">{{item.shareLabel}}</text>
       </view>
       <view class="sub-right">
         <text class="sub-amount">¥{{item.amount}}</text>

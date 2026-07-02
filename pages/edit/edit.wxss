@@ -30,6 +30,14 @@
   color: #333;
 }
 
+.group-link {
+  display: block;
+  text-align: right;
+  font-size: 24rpx;
+  color: #3D7BFF;
+  margin: 16rpx 24rpx 0;
+}
+
 .save-btn {
   margin: 32rpx 24rpx;
   height: 88rpx;

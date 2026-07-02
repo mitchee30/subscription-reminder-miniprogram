@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="card">
+    <view class="card-title">创建共享组</view>
+    <view class="field">
+      <text class="label">组名</text>
+      <input class="input" placeholder="例如 家庭账单" value="{{newGroupName}}" bindinput="onNameInput" />
+    </view>
+    <button class="btn-primary" bindtap="onCreate">创建共享组</button>
+  </view>
+
+  <view class="card">
+    <view class="card-title">加入共享组</view>
+    <view class="field">
+      <text class="label">邀请码</text>
+      <input class="input" placeholder="6位邀请码" value="{{joinCode}}" bindinput="onJoinCodeInput" />
+    </view>
+    <button class="btn-primary" bindtap="onJoin">加入共享组</button>
+  </view>
+
+  <view class="section-title" wx:if="{{!loading && groups.length > 0}}">我的共享组</view>
+
+  <block wx:if="{{loading}}">
+    <view class="card group-item skeleton" wx:for="{{[1, 2]}}" wx:key="*this">
+      <view class="skeleton-block skeleton-line-title"></view>
+      <view class="skeleton-block skeleton-line-meta"></view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="empty" wx:if="{{groups.length === 0}}">
+      <text class="empty-icon">👥</text>
+      <text class="empty-text">还没有共享组，创建一个或用邀请码加入吧</text>
+    </view>
+
+    <view class="card group-item" wx:for="{{groups}}" wx:key="_id">
+      <view class="group-row">
+        <text class="group-name">{{item.name}}</text>
+        <text class="group-role" wx:if="{{item.isOwner}}">创建者</text>
+      </view>
+      <text class="group-meta">{{item.memberCount}}人 · 邀请码 {{item.inviteCode}}</text>
+      <view class="group-actions">
+        <button class="btn-secondary" size="mini" data-code="{{item.inviteCode}}" bindtap="onCopyCode">复制邀请码</button>
+        <button class="btn-secondary" size="mini" open-type="share" data-code="{{item.inviteCode}}" bindtap="onShareTap">分享邀请</button>
+      </view>
+    </view>
+  </block>
+</view>

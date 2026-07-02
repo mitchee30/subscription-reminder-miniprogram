@@ -25,7 +25,8 @@ Page({
     loading: true,
     list: [],
     displayCount: 0,
-    displayAmount: '0.00',
+    displayOwnAmount: '0.00',
+    displaySharedAmount: '0.00',
   },
 
   onShow() {
@@ -59,6 +60,8 @@ Page({
         const nextDate = new Date(item.nextBillingDate);
         const diffDays = Math.ceil((nextDate - today) / (1000 * 60 * 60 * 24));
         const nameFirstChar = item.name ? item.name.trim().charAt(0).toUpperCase() : '?';
+        const memberCount = item.isShared ? item.memberCount || 1 : 1;
+        const myShare = item.isShared ? item.amount / memberCount : item.amount;
         return {
           ...item,
           cycleLabel: CYCLE_LABEL[item.cycleType] || '自定义',
@@ -67,6 +70,9 @@ Page({
           edgeClass: urgencyClass(diffDays),
           avatarLetter: nameFirstChar,
           avatarColor: nameToColor(item.name || ''),
+          memberCount,
+          myShare,
+          shareLabel: item.isShared ? `共${memberCount}人平摊 · 我付¥${myShare.toFixed(2)}` : '',
         };
       });
 
@@ -74,20 +80,29 @@ Page({
       list.sort((a, b) => new Date(a.nextBillingDate) - new Date(b.nextBillingDate));
 
       // 简化版月度支出估算：年付按 /12 折算，自定义周期先按原值计入（后续可以按 cycleDays 精细折算）
-      const monthlyTotal = list.reduce((sum, item) => {
-        if (item.cycleType === 'yearly') return sum + item.amount / 12;
-        if (item.cycleType === 'monthly') return sum + item.amount;
-        return sum + item.amount;
-      }, 0);
+      // 共享订阅按人均分摊后再折算月度等价支出，只统计摊到我头上的部分
+      const monthlyBase = (item) => (item.cycleType === 'yearly' ? item.amount / 12 : item.amount);
+      let ownTotal = 0;
+      let sharedTotal = 0;
+      list.forEach((item) => {
+        const base = monthlyBase(item);
+        if (item.isShared) {
+          sharedTotal += base / item.memberCount;
+        } else {
+          ownTotal += base;
+        }
+      });
 
       this.setData({
         list,
         loading: false,
         displayCount: 0,
-        displayAmount: '0.00',
+        displayOwnAmount: '0.00',
+        displaySharedAmount: '0.00',
       });
       this.animateValue('displayCount', list.length, 600, 0);
-      this.animateValue('displayAmount', monthlyTotal, 600, 2);
+      this.animateValue('displayOwnAmount', ownTotal, 600, 2);
+      this.animateValue('displaySharedAmount', sharedTotal, 600, 2);
     } catch (err) {
       console.error('获取订阅列表失败', err);
       wx.showToast({ title: '加载失败，下拉重试', icon: 'none' });

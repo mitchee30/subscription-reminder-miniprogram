@@ -1,7 +1,8 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/edit/edit"
+    "pages/edit/edit",
+    "pages/household/household"
   ],
   "window": {
     "navigationBarBackgroundColor": "#3D7BFF",
