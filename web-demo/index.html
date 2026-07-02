@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>订阅到期提醒管理器 · 演示预览 (Demo Preview)</title>
+<style>
+  :root {
+    --brand: #3D7BFF;
+    --brand-dark: #234EC4;
+    --bg: #F5F6FA;
+    --text: #333;
+    --muted: #999;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #e9ebf2;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+
+  .demo-banner {
+    max-width: 420px;
+    width: 100%;
+    background: #FFF6E5;
+    border: 1px solid #FFD98E;
+    color: #8A5B00;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .demo-banner strong {
+    color: #B4720A;
+  }
+
+  .about-link {
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 16px;
+  }
+
+  .phone {
+    width: 100%;
+    max-width: 420px;
+    background: var(--bg);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    border: 8px solid #1c1c1e;
+  }
+
+  .navbar {
+    background: var(--brand);
+    color: #fff;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 18px 0 14px;
+  }
+
+  .page {
+    padding-bottom: 110px;
+    min-height: 560px;
+  }
+
+  .header-links {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 20px 0;
+  }
+
+  .header-link {
+    font-size: 12px;
+    color: var(--brand);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 12px 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .summary {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .summary-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--brand-dark);
+  }
+
+  .summary-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .section-title {
+    font-size: 12px;
+    color: #888;
+    margin: 16px 16px 4px;
+  }
+
+  .sub-item {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .sub-edge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+  }
+
+  .edge-green .sub-edge { background: #4CAF50; }
+  .edge-orange .sub-edge { background: #FF9800; }
+  .edge-red .sub-edge { background: #FF4C4C; }
+
+  .sub-avatar {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-left: 8px;
+    margin-right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .sub-left {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sub-name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sub-name {
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .shared-badge {
+    font-size: 10px;
+    color: var(--brand-dark);
+    background: #EAF0FF;
+    border-radius: 4px;
+    padding: 1px 6px;
+    flex-shrink: 0;
+  }
+
+  .sub-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .share-meta {
+    color: var(--brand-dark);
+  }
+
+  .sub-right {
+    flex-shrink: 0;
+    margin-left: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .sub-amount {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .sub-days {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .sub-days.urgent {
+    color: #FF4C4C;
+  }
+
+  /* skeleton */
+  .skeleton-block {
+    background: linear-gradient(90deg, #ececec 25%, #f6f6f6 37%, #ececec 63%);
+    background-size: 400% 100%;
+    animation: skeleton-loading 1.4s ease infinite;
+    border-radius: 4px;
+  }
+
+  @keyframes skeleton-loading {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
+  }
+
+  .skeleton .summary-item { align-items: center; }
+  .skeleton-num { width: 30px; height: 22px; margin-bottom: 6px; }
+  .skeleton-label { width: 50px; height: 11px; }
+  .skeleton-avatar { width: 40px; height: 40px; border-radius: 50%; margin-left: 8px; margin-right: 14px; }
+  .skeleton-line-title { width: 90px; height: 14px; margin-bottom: 8px; }
+  .skeleton-line-meta { width: 70px; height: 10px; }
+  .sub-item.skeleton .sub-right .skeleton-line-title { width: 48px; }
+  .sub-item.skeleton .sub-right .skeleton-line-meta { width: 60px; }
+
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--muted);
+    padding: 60px 40px;
+  }
+
+  .fab {
+    position: fixed;
+    right: 24px;
+    bottom: 34px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+    color: #fff;
+    font-size: 26px;
+    line-height: 52px;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(35, 78, 196, 0.4);
+  }
+
+  .phone-wrap {
+    position: relative;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 90px;
+    transform: translate(-50%, 20px);
+    background: rgba(0, 0, 0, 0.78);
+    color: #fff;
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 10;
+    max-width: 80vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .footer-note {
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    margin-top: 18px;
+    line-height: 1.7;
+  }
+
+  .footer-note a {
+    color: var(--brand-dark);
+  }
+</style>
+</head>
+<body>
+
+  <div class="demo-banner">
+    <strong>演示模式 / Demo Preview</strong> —— 以下界面使用写死的示例数据，未连接真实云数据库，仅用于展示交互与视觉效果。
+  </div>
+
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="navbar">订阅到期提醒</div>
+      <div class="page">
+        <div class="header-links">
+          <button class="header-link" onclick="showToast('演示模式下不可操作，完整功能请在小程序内体验')">👥 管理共享组</button>
+        </div>
+
+        <div id="summary-skeleton" class="card summary skeleton">
+          <div class="summary-item"><div class="skeleton-block skeleton-num"></div><div class="skeleton-block skeleton-label"></div></div>
+          <div class="summary-item"><div class="skeleton-block skeleton-num"></div><div class="skeleton-block skeleton-label"></div></div>
+          <div class="summary-item"><div class="skeleton-block skeleton-num"></div><div class="skeleton-block skeleton-label"></div></div>
+        </div>
+        <div id="summary-real" class="card summary" style="display:none;">
+          <div class="summary-item">
+            <span class="summary-num" id="stat-count">0</span>
+            <span class="summary-label">订阅中</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-num">¥<span id="stat-own">0.00</span></span>
+            <span class="summary-label">我自己的订阅</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-num">¥<span id="stat-shared">0.00</span></span>
+            <span class="summary-label">共享分摊</span>
+          </div>
+        </div>
+
+        <div id="section-title" class="section-title" style="display:none;">按到期时间排序</div>
+
+        <div id="skeleton-list">
+          <div class="card sub-item skeleton">
+            <div class="sub-edge"></div>
+            <div class="skeleton-block skeleton-avatar"></div>
+            <div class="sub-left"><div class="skeleton-block skeleton-line-title"></div><div class="skeleton-block skeleton-line-meta"></div></div>
+            <div class="sub-right"><div class="skeleton-block skeleton-line-title"></div><div class="skeleton-block skeleton-line-meta"></div></div>
+          </div>
+          <div class="card sub-item skeleton">
+            <div class="sub-edge"></div>
+            <div class="skeleton-block skeleton-avatar"></div>
+            <div class="sub-left"><div class="skeleton-block skeleton-line-title"></div><div class="skeleton-block skeleton-line-meta"></div></div>
+            <div class="sub-right"><div class="skeleton-block skeleton-line-title"></div><div class="skeleton-block skeleton-line-meta"></div></div>
+          </div>
+          <div class="card sub-item skeleton">
+            <div class="sub-edge"></div>
+            <div class="skeleton-block skeleton-avatar"></div>
+            <div class="sub-left"><div class="skeleton-block skeleton-line-title"></div><div class="skeleton-block skeleton-line-meta"></div></div>
+            <div class="sub-right"><div class="skeleton-block skeleton-line-title"></div><div class="skeleton-block skeleton-line-meta"></div></div>
+          </div>
+        </div>
+
+        <div id="real-list"></div>
+
+        <button class="fab" onclick="showToast('演示模式下不可添加，完整功能请在小程序内体验')">+</button>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <div class="footer-note">
+    这是「订阅到期提醒管理器」微信小程序的只读静态演示页，用来在没有微信环境时也能预览产品界面。<br />
+    完整源码（含云函数、数据库设计）见项目 GitHub 仓库根目录。
+  </div>
+
+<script>
+  const CYCLE_LABEL = { monthly: '按月', yearly: '按年', custom: '自定义周期' };
+
+  function nameToColor(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const hue = Math.abs(hash) % 360;
+    return `hsl(${hue}, 65%, 55%)`;
+  }
+
+  function urgencyClass(diffDays) {
+    if (diffDays < 3) return 'edge-red';
+    if (diffDays <= 7) return 'edge-orange';
+    return 'edge-green';
+  }
+
+  function offsetDate(days) {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+
+  // 写死的示例数据：字段结构和云函数 getSubscriptions 返回的一致，
+  // nextBillingDate 用相对今天的偏移天数生成，保证任何时候打开演示页看起来都是"最近到期"
+  const RAW_DATA = [
+    { name: 'Netflix', amount: 45, cycleType: 'monthly', nextBillingDate: offsetDate(2), remindDaysBefore: 3, isShared: false, memberCount: 1 },
+    { name: 'iCloud+ 200GB（家庭云存储）', amount: 21, cycleType: 'monthly', nextBillingDate: offsetDate(5), remindDaysBefore: 3, isShared: true, memberCount: 3 },
+    { name: 'Disney+', amount: 83, cycleType: 'monthly', nextBillingDate: offsetDate(8), remindDaysBefore: 3, isShared: true, memberCount: 2 },
+    { name: 'GitHub Copilot', amount: 76, cycleType: 'monthly', nextBillingDate: offsetDate(12), remindDaysBefore: 3, isShared: false, memberCount: 1 },
+    { name: 'Adobe Creative Cloud', amount: 4488, cycleType: 'yearly', nextBillingDate: offsetDate(20), remindDaysBefore: 7, isShared: false, memberCount: 1 },
+    { name: '个人域名续费', amount: 128, cycleType: 'custom', cycleDays: 90, nextBillingDate: offsetDate(45), remindDaysBefore: 5, isShared: false, memberCount: 1 },
+  ];
+
+  function animateValue(el, to, decimals, duration) {
+    const start = Date.now();
+    function step() {
+      const progress = Math.min((Date.now() - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = to * eased;
+      el.textContent = decimals ? value.toFixed(decimals) : Math.round(value);
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    step();
+  }
+
+  function renderList() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const list = RAW_DATA.map((item) => {
+      const nextDate = new Date(item.nextBillingDate);
+      const diffDays = Math.ceil((nextDate - today) / (1000 * 60 * 60 * 24));
+      const nameFirstChar = item.name.trim().charAt(0).toUpperCase();
+      const myShare = item.isShared ? item.amount / item.memberCount : item.amount;
+      return {
+        ...item,
+        cycleLabel: CYCLE_LABEL[item.cycleType] || '自定义',
+        daysLeftLabel: diffDays >= 0 ? `${diffDays}天后到期` : '已过期',
+        urgent: diffDays <= (item.remindDaysBefore || 3),
+        edgeClass: urgencyClass(diffDays),
+        avatarLetter: nameFirstChar,
+        avatarColor: nameToColor(item.name),
+        myShare,
+        shareLabel: item.isShared ? `共${item.memberCount}人平摊 · 我付¥${myShare.toFixed(2)}` : '',
+      };
+    });
+
+    list.sort((a, b) => new Date(a.nextBillingDate) - new Date(b.nextBillingDate));
+
+    const monthlyBase = (item) => (item.cycleType === 'yearly' ? item.amount / 12 : item.amount);
+    let ownTotal = 0;
+    let sharedTotal = 0;
+    list.forEach((item) => {
+      const base = monthlyBase(item);
+      if (item.isShared) sharedTotal += base / item.memberCount;
+      else ownTotal += base;
+    });
+
+    const listEl = document.getElementById('real-list');
+    listEl.innerHTML = list.map((item) => `
+      <div class="card sub-item ${item.edgeClass}" onclick="showToast('演示模式下不可编辑，完整功能请在小程序内体验')">
+        <div class="sub-edge"></div>
+        <div class="sub-avatar" style="background-color: ${item.avatarColor}"><span>${item.avatarLetter}</span></div>
+        <div class="sub-left">
+          <div class="sub-name-row">
+            <span class="sub-name">${item.name}</span>
+            ${item.isShared ? '<span class="shared-badge">共享</span>' : ''}
+          </div>
+          <span class="sub-meta">${item.cycleLabel} · 下次扣费 ${item.nextBillingDate}</span>
+          ${item.isShared ? `<span class="sub-meta share-meta">${item.shareLabel}</span>` : ''}
+        </div>
+        <div class="sub-right">
+          <span class="sub-amount">¥${item.amount}</span>
+          <span class="sub-days ${item.urgent ? 'urgent' : ''}">${item.daysLeftLabel}</span>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('skeleton-list').style.display = 'none';
+    listEl.style.display = 'block';
+    document.getElementById('summary-skeleton').style.display = 'none';
+    document.getElementById('summary-real').style.display = 'flex';
+    document.getElementById('section-title').style.display = 'block';
+
+    animateValue(document.getElementById('stat-count'), list.length, 0, 600);
+    animateValue(document.getElementById('stat-own'), ownTotal, 2, 600);
+    animateValue(document.getElementById('stat-shared'), sharedTotal, 2, 600);
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  // 模拟真实小程序打开时"先 loading 再出数据"的体验，而不是直接把数据摆出来
+  setTimeout(renderList, 900);
+</script>
+</body>
+</html>
